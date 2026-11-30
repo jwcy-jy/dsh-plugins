@@ -781,7 +781,7 @@ window.__ModuleLoader__.load({
       return false
     }
 
-    var RECHARGE_PACKAGES = [1000, 5000, 10000, 30000, 50000]
+    var RECHARGE_PACKAGES = [2000, 5000, 10000, 30000, 50000]
 
     /** 弹窗内嵌充值:选套餐 → 下单 → 新窗口支付宝 → 轮询到账。 */
     /** 千分位整数。 */
@@ -789,13 +789,13 @@ window.__ModuleLoader__.load({
       return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
     }
     /** 当前档位提示:用户固定的四组文案。 */
-    var RECHARGE_HINTS = { 1000: 38460000, 5000: 192300000, 10000: 384600000, 30000: 1154000000 }
-    /** 首充赠 TOKEN 文案(每档位一次性,与后端 firstRechargeBonusTokens 对齐;¥10 无首充赠)。 */
+    var RECHARGE_HINTS = { 2000: 76920000, 5000: 192300000, 10000: 384600000, 30000: 1154000000 }
+    /** 首充赠 TOKEN 文案(每档位一次性,与后端 firstRechargeBonusTokens 对齐;¥20 无首充赠)。 */
     var FIRST_BONUS_LABELS = { 5000: '首充赠4,000万TOKEN', 10000: '首充赠1亿TOKEN', 30000: '首充赠4亿TOKEN' }
     function rechargeHint(fen, creditNano) {
       var tokens = RECHARGE_HINTS[fen]
       var usd = (creditNano ? creditNano / 1e9 : (fen / 100 / 6.5)).toFixed(2)
-      var TURNS = { 1000: 214, 5000: 1068, 10000: 2137, 30000: 6410 } // 用户给定口径
+      var TURNS = { 2000: 428, 5000: 1068, 10000: 2137, 30000: 6410 } // 用户给定口径
       var turns = TURNS[fen] || Math.round(tokens / 180000)
       return '获得 $' + usd + ' ≈ ' + turns.toLocaleString('en-US') + ' 轮对话'
     }
@@ -809,7 +809,7 @@ window.__ModuleLoader__.load({
     }
 
     function InlineRecharge(props) {
-      var picked = React.useState(10000)
+      var picked = React.useState(2000)
       var busy = React.useState(false)
       var err = React.useState('')
       var packs = React.useState(null) // [{fen, usd, tokens}]
@@ -986,7 +986,7 @@ window.__ModuleLoader__.load({
         bonusLine(picked[0]),
         h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
           (packs[0] || [
-            { fen: 1000 }, { fen: 5000 }, { fen: 10000 }, { fen: 30000 },
+            { fen: 2000 }, { fen: 5000 }, { fen: 10000 }, { fen: 30000 },
           ]).map(function (pk) {
             var label
             if (pk.usd !== undefined) {
